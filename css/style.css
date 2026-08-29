@@ -1,0 +1,685 @@
+/* Genel Sıfırlama ve Font */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #000000;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/bg-image.jpeg'); /* Buraya noktalı virgül eklendi */
+    background-size: cover;         
+    background-position: center;   
+    background-repeat: no-repeat;  
+    background-attachment: fixed;
+}
+
+/* Şeffaf Navbar Tasarımı */
+.navbar {
+    background-color: rgba(11, 19, 41, 0); /* Yarı şeffaf koyu lacivert (Sonundaki 0.4 sayısını küçülterek şeffaflığı artırabilirsiniz) */
+    backdrop-filter: blur(8px); /* Arkadaki görseli hafif bulanıklaştırarak yazıların okunmasını kolaylaştırır */
+    color: #ffffff;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    transition: background-color 0.3s ease;
+}
+
+.navbar .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+/* Logo Stili ve Boyutlandırma */
+.logo a {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 45px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Menü Linkleri */
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: #ffffff; /* Koyu gri yazılar */
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #000000; /* Siyah hover alt çizgisi */
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #000000; /* Tam siyah */
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Telefon / İletişim Butonu */
+.btn-telefon {
+    background-color: #333333; /* Koyu gri buton */
+    color: #ffffff; /* Beyaz yazı */
+    padding: 10px 22px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-telefon:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    background-color: #000000; /* Hoverda tam siyah */
+}
+
+/* Hero (Arka Plan Fotoğraflı Karşılama Alanı) */
+.hero {
+    /* Mavi/Lacivert filtre yerine tamamen siyah/gri transparan filtre */
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 20px;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: #ffffff;
+}
+
+.hero-content p {
+    font-size: 18px;
+    color: #cccccc; /* Daha açık gri metin */
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.btn-iletisim {
+    background-color: #ffffff; /* Beyaz buton */
+    color: #000000; /* Siyah yazı */
+    padding: 12px 30px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    display: inline-block;
+    transition: background-color 0.3s ease, transform 0.2s ease, color 0.3s ease;
+}
+
+.btn-iletisim:hover {
+    background-color: #333333; /* Hoverda koyu gri arka plan */
+    color: #ffffff; /* Hoverda beyaz yazı */
+    transform: translateY(-2px);
+}
+
+/* Dropdown (Açılır Menü) Genel Yapı */
+.dropdown {
+    position: relative;
+    display: flex;
+}
+
+/* Alt Menü Kutusu (Başlangıçta Gizli) */
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgba(11, 19, 41, 0.85); /* Navbar ile aynı koyu lacivert tonu ve hafif şeffaflık */
+    backdrop-filter: blur(8px); /* Arkadaki görseli bulanıklaştırarak şeffaf şık bir hava katar */
+    min-width: 220px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    border: 1px solid rgba(212, 175, 55, 0.2); /* İnce altın rengi çerçeve */
+    padding: 10px 0;
+    
+    /* Görünmezlik ve Geçiş Efekti İçin */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+/* Alt Menü İçindeki Linkler */
+.dropdown-menu a {
+    color: #ffffff; /* Koyu gri yazılar */
+    padding: 10px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 14px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Alt Menü Linklerinin Alt Çizgisini İptal Etme */
+.dropdown-menu a::after {
+    display: none !important;
+}
+
+/* Alt Menü Linklerine Hover (Üzerine Gelme) Efekti */
+.dropdown-menu a:hover {
+    background-color: #f0f0f0; /* Hoverda hafif gri arka plan */
+    color: #000000; /* Tam siyah yazı */
+}
+
+/* Mouse "Hizmetlerimiz" ya da menünün üzerine gelince menüyü aç */
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+
+/* İletişim Bölümü Tasarımı */
+.contact-section {
+    background-color: #1f2937; /* Çok koyu ve şık bir gri tonu (Slate gri) */
+    color: #ffffff;
+    padding: 80px 20px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2); /* İnce altın sarısı zarif bir çizgi */
+}
+
+.contact-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-info h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+.contact-info p {
+    color: #94a3b8;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.info-item {
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #cbd5e1;
+}
+
+/* Form Alanı Tasarımı */
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #d4af37; /* Tıklayınca altın sarısı çerçeve */
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #64748b;
+}
+
+/* Gönder Butonu */
+/* Gönder Butonu (Beyaz Arka Plan, Siyah Yazı) */
+.btn-submit {
+    background: #ffffff; /* Beyaz arka plan */
+    color: #000000; /* Siyah yazı */
+    padding: 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn-submit:hover {
+    background-color: #e2e8f0; /* Fareyle üzerine gelince hafif grileşme efekti */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Ekibimiz Bölümü Tasarımı */
+.team-section {
+    padding: 80px 20px;
+    
+    text-align: center;
+}
+
+.team-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.team-section h2 {
+    font-size: 32px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    color: #ffffff;
+    font-size: 16px;
+    margin-bottom: 50px;
+}
+
+/* Kartların Yan Yana Dizilmesi */
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+/* Tekil Avukat Kartı */
+.team-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 30px 20px;
+    width: 350px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.team-card img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%; /* Fotoğrafı daire formuna getirir */
+    margin-bottom: 20px;
+    border: 3px solid #0b1329;
+}
+
+.team-card h3 {
+    font-size: 20px;
+    color: #0b1329;
+    margin-bottom: 5px;
+}
+
+.team-card .title {
+    display: block;
+    color: #d4af37; /* Prestijli altın sarısı unvan */
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.team-card p {
+    color: #555555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Çalışma Alanları Sayfası Tasarımı */
+.practice-areas-section {
+    padding: 100px 20px;
+    background-color: transparent; /* Arka plan uyumu */
+    color: #ffffff;
+    min-height: 80vh;
+}
+
+.practice-areas-section .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.practice-areas-section h1 {
+    font-size: 38px;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: #94a3b8;
+    font-size: 16px;
+    max-width: 700px;
+    margin: 0 auto 50px auto;
+    line-height: 1.6;
+}
+
+/* Kartların Grid Yapısı */
+.practices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    text-align: left;
+}
+
+/* Tekil Çalışma Alanı Kartı */
+.practice-card {
+    background-color: #111827; /* Hafif gri-lacivert uyumlu kutu */
+    border: 1px solid rgba(212, 175, 55, 0.2); /* İnce altın rengi çerçeve */
+    border-radius: 8px;
+    padding: 35px 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.practice-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(212, 175, 55, 0.1);
+    border-color: #d4af37; /* Üzerine gelince altın sarısı çerçeve */
+}
+
+.practice-icon {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.practice-card h3 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+
+.practice-card p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* İç Sayfa Genel Düzen (Flexbox ile Sol Menü + Sağ İçerik) */
+.service-detail-section {
+    padding: 60px 20px;
+    background-color: transparent;
+    color: #ffffff;
+    min-height: 80vh;
+}
+
+.service-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* Sol Dikey Menü (Sidebar) */
+.service-sidebar {
+    flex: 1;
+    min-width: 280px;
+    background-color: #111827;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+}
+
+.sidebar-item span {
+    color: #94a3b8;
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.sidebar-item:hover {
+    background-color: rgba(212, 175, 55, 0.1);
+    color: #d4af37;
+    padding-left: 25px; /* Hafif sağa kayma efekti */
+}
+
+.sidebar-item:hover span {
+    color: #d4af37;
+    transform: translateX(3px);
+}
+
+/* Aktif Olan (Seçili) Menü Elemanı Tasarımı (Görseldeki Gibi Altın Sarısı) */
+.sidebar-item.active {
+    background-color: #d4af37;
+    color: #0b1329;
+    font-weight: 600;
+}
+
+.sidebar-item.active span {
+    color: #0b1329;
+}
+
+/* Sağ Taraf İçerik Alanı */
+.service-content {
+    flex: 2.5;
+    min-width: 300px;
+    background-color: #111827;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    border-radius: 8px;
+    padding: 40px;
+}
+
+.service-hero-img {
+    width: 100%;
+    height: 350px;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('images/bg-image.jpeg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+    margin-bottom: 30px;
+}
+
+.service-content h1 {
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.service-content p {
+    color: #94a3b8;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.service-content h3 {
+    font-size: 18px;
+    color: #d4af37;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.service-list {
+    list-style-type: disc;
+    padding-left: 20px;
+    color: #94a3b8;
+}
+
+.service-list li {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* --- Ana Sayfa Çalışma Alanları Özeti (Görseldeki Tasarım) --- */
+.home-practices-section {
+    padding: 80px 20px;
+    background-color: transparent; 
+}
+
+.section-title-centered {
+    text-align: center;
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.title-underline {
+    width: 60px;
+    height: 2px;
+    background-color: #d4af37; /* Görseldeki alt çizgi */
+    margin: 0 auto 50px auto;
+}
+
+.home-practices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.home-practice-card {
+    background-color: rgba(17, 24, 39, 0.85); /* Arka plan manzarasını hafif gösteren şık zemin */
+    border: 1px solid rgba(212, 175, 55, 0.1);
+    border-radius: 8px;
+    padding: 50px 20px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.home-practice-card:hover {
+    transform: translateY(-5px);
+    border-color: #d4af37;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.home-practice-card .icon {
+    font-size: 45px;
+    margin-bottom: 25px;
+    color: #d4af37;
+}
+
+.home-practice-card h3 {
+    font-size: 20px;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.home-practice-card .read-more {
+    font-size: 13px;
+    color: #d4af37;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.home-practice-card:hover .read-more {
+    opacity: 1;
+}
+
+/* Tüm Çalışma Alanları Butonu */
+.view-all-container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.btn-view-all {
+    display: inline-block;
+    padding: 15px 35px;
+    background-color: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.btn-view-all:hover {
+    background-color: #d4af37;
+    color: #0b1329;
+}
+
+/* Çalışma Alanları Kart Bağlantı Düzeni */
+.practice-card-link {
+    text-decoration: none; /* Link alt çizgisini kaldırır */
+    display: block;
+    height: 100%;
+}
+
+.practice-card-link .practice-card {
+    height: 100%;
+}
