@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekibimiz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+        <header class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="css/images/logo.png" alt="Büro Logo" class="logo-img">
+                </a>
+            </div>
+
+            <nav class="nav-links">
+                <a href="index.html#anasayfa">Anasayfa</a>
+                <a href="ekip.html#ekibimiz">Ekibimiz</a>
+                
+                <!-- Açılır Menü (Dropdown) -->
+                <div class="dropdown">
+                    <a href="calisma-alanlari.html" class="dropdown-toggle">Hizmetlerimiz ▾</a>
+                    <div class="dropdown-menu">
+                        <a href="hizmet-detay.html?alan=sirketler">Şirketler Hukuku</a>
+                        <a href="hizmet-detay.html?alan=mna">Birleşme ve Devralmalar (M&A)</a>
+                        <a href="hizmet-detay.html?alan=gayrimenkul">İnşaat Hukuku</a>
+                        <a href="hizmet-detay.html?alan=is">İş Hukuku</a>
+                        <a href="hizmet-detay.html?alan=uyusmazlik">Uyuşmazlık Çözümü</a>
+                        <a href="hizmet-detay.html?alan=icra">İcra ve İflas Hukuku</a>
+                        <a href="hizmet-detay.html?alan=fikri">Fikri Mülkiyet Hukuku</a>
+                        <a href="hizmet-detay.html?alan=bankacilik">Bankacılık</a>
+                        <a href="hizmet-detay.html?alan=sermaye">Sermaye Piyasası Hukuku</a>
+                        <a href="hizmet-detay.html?alan=rekabet">Rekabet Hukuku</a>
+                        <a href="hizmet-detay.html?alan=goc">Göç Hukuku</a>
+                        <a href="hizmet-detay.html?alan=vergi">Vergi Hukuku</a>
+                        <a href="hizmet-detay.html?alan=enerji">Enerji Hukuku</a>
+                    </div>
+                </div>
+                <a href="#iletisim">İletişim</a>
+            </nav>
+        </div>
+    </header>
+    <!-- Ekibimiz Bölümü -->
+    <section class="team-section" id="ekibimiz">
+        <div class="container">
+            <h2>Ekibimiz</h2>
+            <p class="section-desc">Alanında uzman kadromuzla hukuki süreçlerinizde yanınızdayız.</p>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="css/images/logo.png" alt="Avukat Fotoğrafı">
+                    <h3>Av. Mehmet Fatih Yılmaz</h3>
+                    <span class="title">Kurucu Ortak</span>
+                    <p>Ticaret Hukuku, Şirketler Hukuku ve Birleşme & Devralmalar alanlarında uzmanlaşmıştır.</p>
+                </div>
+                <div class="team-card">
+                    <img src="css/images/logo.png" alt="Avukat Fotoğrafı">
+                    <h3>Av. Örnek İsim</h3>
+                    <span class="title">Ortak Avukat</span>
+                    <p>Ceza Hukuku, Uyuşmazlık Çözümü ve İcra İflas Hukuku alanlarında görev yapmaktadır.</p>
+                </div>
+                <div class="team-card">
+                    <img src="css/images/logo.png" alt="Avukat Fotoğrafı">
+                    <h3>Av. Örnek İsim</h3>
+                    <span class="title">Kıdemli Danışman</span>
+                    <p>İş Hukuku ve Gayrimenkul Hukuku süreçlerinde danışmanlık vermektedir.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+        <!-- İletişim Bölümü -->
+    <section class="contact-section" id="iletisim">
+        <div class="container">
+            <div class="contact-info">
+                <h2>Bizimle İletişime Geçin</h2>
+                <p>Hukuki sorularınız ve danışmanlık talepleriniz için bizimle iletişime geçin, en kısa sürede dönüş yapalım.</p>
+                <div class="info-item"><span>📍 Adres:</span> Çankaya / Ankara</div>
+                <div class="info-item"><span>📞 Telefon:</span> 0312 000 00 00</div>
+                <div class="info-item"><span>✉️ E-posta:</span> bilgi@gezgenlegal.com</div>
+            </div>
+            <form class="contact-form">
+                <input type="text" placeholder="Adınız Soyadınız" required>
+                <input type="email" placeholder="E-Posta Adresiniz" required>
+                <input type="tel" placeholder="Telefon Numaranız">
+                <textarea placeholder="Mesajınız veya hukuki konunuz..." rows="5" required></textarea>
+                <button type="submit" class="btn-submit">Gönder</button>
+            </form>
+        </div>
+    </section>
+</body>
+</html>
